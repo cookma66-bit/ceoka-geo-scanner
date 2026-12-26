@@ -1,6 +1,7 @@
-name: Release draft
+name: Release
 
-# Creates a draft only. The project owner reviews and publishes it by hand.
+# Never publishes by itself. A pushed tag creates a draft. When the owner publishes a release in the
+# GitHub interface, the package and the prepared notes are added to it.
 on:
   push:
     tags: ['v*.*.*']
@@ -9,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  draft:
+  release:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -26,11 +27,16 @@ jobs:
         run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
       - run: npm run check
       - run: npm run pack:release
-      - name: Create draft
+      - name: Create a draft, or complete the release the owner has published
         env:
           GH_TOKEN: ${{ github.token }}
+          NOTES: docs/releases/${{ github.ref_name }}.md
         run: |
-          gh release create "$GITHUB_REF_NAME" --draft --verify-tag \
-            --title "ceoka GEO Scanner $GITHUB_REF_NAME" \
-            --notes-file "docs/releases/$GITHUB_REF_NAME.md" \
-            release/*.tgz release/SHA256SUMS packages/core/schema/report.schema.json
+          files=(release/*.tgz release/SHA256SUMS packages/core/schema/report.schema.json)
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "${files[@]}" --clobber
+            gh release edit "$GITHUB_REF_NAME" --notes-file "$NOTES"
+          else
+            gh release create "$GITHUB_REF_NAME" "${files[@]}" --draft --verify-tag \
+              --title "ceoka GEO Scanner $GITHUB_REF_NAME" --notes-file "$NOTES"
+          fi
