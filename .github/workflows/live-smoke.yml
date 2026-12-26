@@ -5,8 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       url:
-        description: Public website to scan
-        default: https://example.com
+        description: Public website to scan, preferably your own
         required: true
 
 permissions:
