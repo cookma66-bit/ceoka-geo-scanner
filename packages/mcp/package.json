@@ -1,0 +1,31 @@
+{
+  "name": "@ceoka/geo-mcp",
+  "version": "0.1.0",
+  "description": "MCP server (STDIO)",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cookma66-bit/ceoka-geo-scanner.git",
+    "directory": "packages/mcp"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@ceoka/geo-scanner": "0.1.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  }
+}

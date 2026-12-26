@@ -1,0 +1,13 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/core" },
+    { "path": "packages/crawler" },
+    { "path": "packages/rules" },
+    { "path": "packages/report" },
+    { "path": "packages/scanner" },
+    { "path": "packages/web" },
+    { "path": "packages/mcp" },
+    { "path": "packages/cli" }
+  ]
+}

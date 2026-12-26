@@ -1,0 +1,30 @@
+{
+  "name": "@ceoka/geo-rules",
+  "version": "0.1.0",
+  "description": "Deterministic GEO audit rules (English and German)",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cookma66-bit/ceoka-geo-scanner.git",
+    "directory": "packages/rules"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@ceoka/geo-core": "0.1.0",
+    "@ceoka/geo-crawler": "0.1.0"
+  }
+}

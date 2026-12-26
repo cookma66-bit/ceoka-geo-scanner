@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070B09">
+<title>ceoka GEO Scanner</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-text="skip">Skip to content</a>
+<header class="top">
+  <p class="brand">ceoka <span>GEO Scanner</span></p>
+  <div class="languages" id="languages" role="group" aria-label="Language">
+    <button type="button" data-language="en" lang="en" aria-pressed="true">English</button>
+    <button type="button" data-language="de" lang="de" aria-pressed="false">Deutsch</button>
+  </div>
+</header>
+<main id="main">
+  <section class="start">
+    <h1 data-text="slogan">See your website through AI eyes.</h1>
+    <p class="measure" data-text="intro"></p>
+    <form id="scan-form" novalidate>
+      <div class="field grow">
+        <label for="url" data-text="address">Website address</label>
+        <input id="url" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="2048" required aria-describedby="form-error">
+      </div>
+      <div class="field">
+        <label for="max-pages" data-text="pages">Pages to check</label>
+        <select id="max-pages" name="maxPages"><option>1</option><option selected>5</option><option>10</option><option>25</option><option>50</option></select>
+      </div>
+      <button class="primary" id="start" type="submit" data-text="start">Scan website</button>
+    </form>
+    <p id="form-error" class="error" role="alert"></p>
+    <div class="running">
+      <progress id="progress" aria-labelledby="status" hidden></progress>
+      <p id="status" role="status"></p>
+      <button type="button" id="cancel" hidden data-text="cancel">Cancel scan</button>
+    </div>
+    <p class="soft" data-text="local"></p>
+  </section>
+  <div id="output"></div>
+</main>
+</body>
+</html>

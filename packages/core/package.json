@@ -1,0 +1,29 @@
+{
+  "name": "@ceoka/geo-core",
+  "version": "0.1.0",
+  "description": "Dependency-free audit engine, scoring and public report schema",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cookma66-bit/ceoka-geo-scanner.git",
+    "directory": "packages/core"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./report.schema.json": "./schema/report.schema.json"
+  },
+  "files": [
+    "dist",
+    "schema"
+  ],
+  "dependencies": {}
+}

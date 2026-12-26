@@ -1,0 +1,45 @@
+{
+  "name": "ceoka-geo-scanner-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ceoka GEO Scanner – See your website through AI eyes.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "workspaces": [
+    "packages/core",
+    "packages/crawler",
+    "packages/rules",
+    "packages/report",
+    "packages/scanner",
+    "packages/web",
+    "packages/mcp",
+    "packages/cli"
+  ],
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "build": "tsc -b && tsc -p packages/web/tsconfig.client.json && node scripts/copy-static.mjs",
+    "typecheck": "npm run build && tsc -p tsconfig.tests.json",
+    "lint": "tsc -b && eslint .",
+    "test": "npm run build && vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:security": "vitest run tests/security",
+    "docs:generate": "npm run build && node scripts/generate-docs.mjs",
+    "docs:check": "npm run build && node scripts/generate-docs.mjs --check",
+    "audit:release": "node scripts/release-audit.mjs",
+    "pack:release": "npm run build && node scripts/pack-release.mjs",
+    "check": "npm run build && npm run lint && tsc -p tsconfig.tests.json && vitest run && node scripts/generate-docs.mjs --check && npm run audit:release"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.8",
+    "ajv": "^8.21.0",
+    "ajv-formats": "^3.0.1",
+    "eslint": "^10.17.0",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}
