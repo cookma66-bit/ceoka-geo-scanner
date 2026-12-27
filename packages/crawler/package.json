@@ -1,6 +1,6 @@
 {
   "name": "@ceoka/geo-crawler",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "SSRF-hardened, robots-aware crawler",
   "license": "MIT",
   "type": "module",
@@ -24,7 +24,7 @@
     "dist"
   ],
   "dependencies": {
-    "@ceoka/geo-core": "0.1.0",
+    "@ceoka/geo-core": "0.1.1",
     "ipaddr.js": "^2.5.0",
     "parse5": "^8.1.1"
   }

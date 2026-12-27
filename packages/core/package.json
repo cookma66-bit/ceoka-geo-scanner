@@ -1,6 +1,6 @@
 {
   "name": "@ceoka/geo-core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Dependency-free audit engine, scoring and public report schema",
   "license": "MIT",
   "type": "module",

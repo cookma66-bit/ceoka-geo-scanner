@@ -55,7 +55,7 @@ describe('ceoka-geo', () => {
   });
 
   it('explains wrong usage', async () => {
-    expect((await run('--version')).stdout.trim()).toBe('0.1.0');
+    expect((await run('--version')).stdout.trim()).toBe('0.1.1');
     expect((await run('--help')).code).toBe(0);
     for (const args of [[], ['scan'], ['nope'], ['scan', 'x', '--format', 'pdf'], ['scan', 'https://example.com', '--max-pages', '0'], ['scan', 'x', '--unknown'], ['rules', 'list', '--port', '1'], ['scan', 'ftp://example.com']]) {
       expect((await run(...args)).code, args.join(' ')).toBe(2);

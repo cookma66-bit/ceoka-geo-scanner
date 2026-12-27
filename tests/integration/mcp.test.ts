@@ -73,7 +73,7 @@ describe('MCP server', () => {
     const stdio = new Client({ name: 'test', version: '1' });
     const bin = fileURLToPath(new URL('../../packages/cli/dist/bin.js', import.meta.url));
     await stdio.connect(new StdioClientTransport({ command: process.execPath, args: [bin, 'mcp'], stderr: 'ignore' }));
-    expect(stdio.getServerVersion()).toMatchObject({ name: 'ceoka-geo-scanner', version: '0.1.0' });
+    expect(stdio.getServerVersion()).toMatchObject({ name: 'ceoka-geo-scanner', version: '0.1.1' });
     const result = (await stdio.callTool({ name: 'scan_url', arguments: { url: 'http://127.0.0.1/' } })) as unknown as Result;
     expect(result.structuredContent).toMatchObject({ report: { score: null, pages: [{ error: 'BLOCKED_ADDRESS' }] } });
     await stdio.close();

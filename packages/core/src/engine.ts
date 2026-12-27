@@ -15,7 +15,7 @@ import type {
 
 export const REPORT_SCHEMA_VERSION = '1.0.0';
 export const ENGINE_NAME = 'ceoka GEO Scanner';
-export const ENGINE_VERSION = '0.1.0';
+export const ENGINE_VERSION = '0.1.1';
 
 /** Below this coverage (percent) no score is shown at all. */
 export const MIN_COVERAGE_FOR_SCORE = 50;
