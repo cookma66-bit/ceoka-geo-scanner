@@ -54,10 +54,10 @@ export const entityRules: Rule[] = [
   ),
   documentRule(
     {
-      id: 'GEO-ENT-002', category, weight: 2,
+      id: 'GEO-ENT-002', version: 2, category, weight: 2,
       title: t('Named authors', 'Benannte Autoren'),
       description: t('Articles need an identifiable author.', 'Artikel brauchen einen erkennbaren Autor.'),
-      logic: t('Articles only (Article type, og:type=article, or a single article element with h1 and time). pass: author name in JSON-LD, meta author, rel="author" or itemprop="author". fail: none.', 'Nur Artikel (Article-Typ, og:type=article oder ein einzelnes article-Element mit h1 und time). pass: Autorenname in JSON-LD, meta author, rel="author" oder itemprop="author". fail: keiner.'),
+      logic: t('Articles only (Article type, og:type=article with article:published_time, or a single article element with h1 and time). pass: author name in JSON-LD, meta author, rel="author" or itemprop="author". fail: none.', 'Nur Artikel (Article-Typ, og:type=article mit article:published_time oder ein einzelnes article-Element mit h1 und time). pass: Autorenname in JSON-LD, meta author, rel="author" oder itemprop="author". fail: keiner.'),
       recommendation: t('Name the author visibly and in the author property of the article.', 'Nenne den Autor sichtbar und in der Eigenschaft author des Artikels.'),
     },
     (document) => {

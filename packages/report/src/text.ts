@@ -37,6 +37,7 @@ export function toText(report: Report, language: Language = report.language, opt
       if (r.recommendation) {
         for (const e of r.evidence.slice(0, 2)) {
           lines.push(`      ${e.message[language]}${e.excerpt ? ` [${oneLine(e.excerpt).slice(0, 100)}]` : ''}`);
+          if (e.url && report.pages.length > 1) lines.push(`        ${oneLine(e.url)}`);
         }
       }
     }

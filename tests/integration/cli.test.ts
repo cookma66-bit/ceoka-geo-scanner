@@ -29,6 +29,7 @@ describe('ceoka-geo', () => {
     const text = await run('scan', site.origin, LOCAL, '--lang', 'de');
     expect(text.code).toBe(0);
     expect(text.stdout).toContain('Messabdeckung: 100 %');
+    expect(text.stdout).toContain(`${site.origin}/about`);
     const json = await run('scan', site.origin, LOCAL, '--format', 'json', '--max-pages', '2');
     expect((JSON.parse(json.stdout) as { pages: unknown[] }).pages).toHaveLength(2);
     expect((await run('scan', site.origin, LOCAL, '--format', 'html')).stdout).toMatch(/^<!DOCTYPE html>/);

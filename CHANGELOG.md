@@ -2,6 +2,13 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- Ordinary pages on which an SEO plugin sets `og:type=article` are no longer rated as articles (rule set 1.1.0)
+- The terminal report names the page of each finding when several pages were checked
+
 ## [0.1.0] - 2026-12-26
 
 First version.

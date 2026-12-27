@@ -32,7 +32,7 @@ const TRANSPARENCY: { id: string; pattern: RegExp }[] = [
 export const trustRules: Rule[] = [
   documentRule(
     {
-      id: 'GEO-TRU-001', category, weight: 2,
+      id: 'GEO-TRU-001', version: 2, category, weight: 2,
       title: t('Author information', 'Autoreninformationen'),
       description: t('A name gains weight when expertise can be verified.', 'Ein Name gewinnt an Gewicht, wenn die Fachkenntnis überprüfbar ist.'),
       logic: t('Articles only. pass: author with url, sameAs, description, jobTitle or a rel="author" link. warning: name only. fail: no author.', 'Nur Artikel. pass: Autor mit url, sameAs, description, jobTitle oder rel="author"-Link. warning: nur ein Name. fail: kein Autor.'),
@@ -50,7 +50,7 @@ export const trustRules: Rule[] = [
   ),
   documentRule(
     {
-      id: 'GEO-TRU-002', category, weight: 2,
+      id: 'GEO-TRU-002', version: 2, category, weight: 2,
       title: t('External sources', 'Externe Quellen'),
       description: t('Links to independent sources make statements verifiable.', 'Links zu unabhängigen Quellen machen Aussagen überprüfbar.'),
       logic: t('Content below 300 words: not applicable. pass: at least 1 link to another website in the main content, social networks excluded. warning: none on a normal page. fail: none in an article.', 'Inhalte unter 300 Wörtern: not applicable. pass: mindestens 1 Link zu einer anderen Website im Hauptinhalt, soziale Netzwerke ausgenommen. warning: keiner auf einer normalen Seite. fail: keiner in einem Artikel.'),
@@ -67,7 +67,7 @@ export const trustRules: Rule[] = [
   ),
   documentRule(
     {
-      id: 'GEO-TRU-003', category, weight: 2,
+      id: 'GEO-TRU-003', version: 2, category, weight: 2,
       title: t('Publication and update date', 'Veröffentlichungs- und Aktualisierungsdatum'),
       description: t('Dates show how current a statement is.', 'Daten zeigen, wie aktuell eine Aussage ist.'),
       logic: t('Articles only. Reads JSON-LD, article: meta tags and time[datetime] in ISO 8601 format. pass: published and modified. warning: only one. fail: none.', 'Nur Artikel. Liest JSON-LD, article:-Metadaten und time[datetime] im Format ISO 8601. pass: Veröffentlichung und Änderung. warning: nur eines. fail: keines.'),

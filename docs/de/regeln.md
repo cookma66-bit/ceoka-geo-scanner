@@ -1,6 +1,6 @@
 # Prüfregeln
 
-Erzeugt aus Regelwerk 1.0.0. Nicht von Hand ändern, sondern `npm run docs:generate` ausführen.
+Erzeugt aus Regelwerk 1.1.0. Nicht von Hand ändern, sondern `npm run docs:generate` ausführen.
 
 ## KI-Zugänglichkeit (25 Punkte)
 
@@ -205,7 +205,7 @@ Artikel brauchen einen erkennbaren Autor.
 
 - Gewicht: 2
 - Bereich: jede Seite
-- Bewertung: Nur Artikel (Article-Typ, og:type=article oder ein einzelnes article-Element mit h1 und time). pass: Autorenname in JSON-LD, meta author, rel="author" oder itemprop="author". fail: keiner.
+- Bewertung: Nur Artikel (Article-Typ, og:type=article mit article:published_time oder ein einzelnes article-Element mit h1 und time). pass: Autorenname in JSON-LD, meta author, rel="author" oder itemprop="author". fail: keiner.
 - Empfehlung: Nenne den Autor sichtbar und in der Eigenschaft author des Artikels.
 
 ### GEO-ENT-003: Einheitlicher Markenname

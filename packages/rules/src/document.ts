@@ -187,7 +187,8 @@ function extract(html: string, url: string): PageDocument {
     schema,
     isArticle:
       schema.some((node) => node.types.some((type) => ARTICLE_TYPES.has(type))) ||
-      (meta.get('og:type') ?? []).some((type) => type.toLowerCase() === 'article') ||
+      // SEO plugins set og:type=article on ordinary pages too. Only posts get a publication time.
+      ((meta.get('og:type') ?? []).some((type) => type.toLowerCase() === 'article') && meta.has('article:published_time')) ||
       (articles.length === 1 && byTag(articles[0] as HtmlElement, 'h1').length > 0 && byTag(articles[0] as HtmlElement, 'time').length > 0),
   };
 }

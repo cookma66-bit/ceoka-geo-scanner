@@ -23,7 +23,7 @@ export const RULES: readonly Rule[] = [
 /** The version changes whenever a rule, weight or threshold changes, because scores change with it. */
 export const DEFAULT_RULE_SET: RuleSet = {
   name: 'ceoka-geo-default',
-  version: '1.0.0',
+  version: '1.1.0',
   rules: RULES,
   describePage,
 };

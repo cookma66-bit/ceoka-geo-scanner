@@ -170,6 +170,9 @@ describe('entities and trust', () => {
   });
   it('checks authors and dates of articles only', () => {
     expect(head('GEO-ENT-002', '')).toBe('not_applicable');
+    const og = '<meta property="og:type" content="article">';
+    expect(head('GEO-ENT-002', `${og}<meta property="article:modified_time" content="2026-01-01">`)).toBe('not_applicable');
+    expect(head('GEO-ENT-002', `${og}<meta property="article:published_time" content="2026-01-01">`)).toBe('fail');
     expect(head('GEO-ENT-002', ld({ '@type': 'Article' }))).toBe('fail');
     expect(head('GEO-TRU-001', ld({ '@type': 'Article', author: { name: 'A' } }))).toBe('warning');
     expect(head('GEO-TRU-001', ld({ '@type': 'Article', author: { name: 'A', url: 'https://example.com/a' } }))).toBe('pass');

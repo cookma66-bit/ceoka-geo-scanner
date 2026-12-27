@@ -1,6 +1,6 @@
 # Audit rules
 
-Generated from rule set 1.0.0. Do not edit by hand, run `npm run docs:generate`.
+Generated from rule set 1.1.0. Do not edit by hand, run `npm run docs:generate`.
 
 ## AI accessibility (25 points)
 
@@ -205,7 +205,7 @@ Articles need an identifiable author.
 
 - Weight: 2
 - Scope: every page
-- Evaluation: Articles only (Article type, og:type=article, or a single article element with h1 and time). pass: author name in JSON-LD, meta author, rel="author" or itemprop="author". fail: none.
+- Evaluation: Articles only (Article type, og:type=article with article:published_time, or a single article element with h1 and time). pass: author name in JSON-LD, meta author, rel="author" or itemprop="author". fail: none.
 - Recommendation: Name the author visibly and in the author property of the article.
 
 ### GEO-ENT-003: Consistent brand name
