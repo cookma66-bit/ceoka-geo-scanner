@@ -13,7 +13,7 @@ import {
 } from './network-policy.js';
 
 export const USER_AGENT_TOKEN = 'ceoka-geo-scanner';
-export const USER_AGENT = `${USER_AGENT_TOKEN}/0.1.1 (+https://github.com/cookma66-bit/ceoka-geo-scanner)`;
+export const USER_AGENT = `${USER_AGENT_TOKEN}/0.1.2 (+https://github.com/cookma66-bit/ceoka-geo-scanner)`;
 
 export interface RequestOptions {
   policy: NetworkPolicy;

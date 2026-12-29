@@ -1,6 +1,6 @@
 {
   "name": "@ceoka/geo-scanner",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Public programming interface: crawl, analyse, report",
   "license": "MIT",
   "type": "module",
@@ -24,9 +24,9 @@
     "dist"
   ],
   "dependencies": {
-    "@ceoka/geo-core": "0.1.1",
-    "@ceoka/geo-crawler": "0.1.1",
-    "@ceoka/geo-rules": "0.1.1",
-    "@ceoka/geo-report": "0.1.1"
+    "@ceoka/geo-core": "0.1.2",
+    "@ceoka/geo-crawler": "0.1.2",
+    "@ceoka/geo-rules": "0.1.2",
+    "@ceoka/geo-report": "0.1.2"
   }
 }
