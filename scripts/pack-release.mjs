@@ -1,5 +1,7 @@
 // Builds one installable package that contains all modules. Third-party packages stay regular
 // dependencies, so users receive their updates and licenses from the registry.
+// The modules are copied to lib/ with relative imports. They must not become bundleDependencies:
+// npm then leaves the regular dependencies empty when the package is installed globally.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
@@ -14,28 +16,35 @@ await mkdir(staging, { recursive: true });
 const readJson = async (url) => JSON.parse(await readFile(url, 'utf8'));
 const main = await readJson(new URL('package.json', root));
 const dependencies = {};
-const bundled = [];
+const modules = [];
 
-for (const name of (await readdir(new URL('packages/', root))).sort()) {
-  const source = new URL(`packages/${name}/`, root);
-  const manifest = await readJson(new URL('package.json', source));
-  const target = new URL(`node_modules/${manifest.name}/`, staging);
-  await mkdir(target, { recursive: true });
-  await cp(new URL('dist/', source), new URL('dist/', target), { recursive: true });
-  if (manifest.files.includes('schema')) {
-    await cp(new URL('schema/', source), new URL('schema/', target), { recursive: true });
-  }
-  for (const [dependency, range] of Object.entries(manifest.dependencies ?? {})) {
+for (const folder of (await readdir(new URL('packages/', root))).sort()) {
+  const source = new URL(`packages/${folder}/`, root);
+  const { name, dependencies: required = {} } = await readJson(new URL('package.json', source));
+  await cp(new URL('dist/', source), new URL(`lib/${name.replace('@ceoka/', '')}/`, staging), { recursive: true });
+  for (const [dependency, range] of Object.entries(required)) {
     if (!dependency.startsWith('@ceoka/')) dependencies[dependency] = range;
   }
-  await writeFile(new URL('package.json', target), `${JSON.stringify(manifest, null, 2)}\n`);
-  await cp(new URL('LICENSE', root), new URL('LICENSE', target));
-  bundled.push(manifest.name);
+  modules.push(name);
 }
 
-await writeFile(new URL('cli.js', staging), "#!/usr/bin/env node\nimport '@ceoka/geo-cli/bin';\n");
-await writeFile(new URL('index.js', staging), "export * from '@ceoka/geo-scanner';\n");
-await writeFile(new URL('index.d.ts', staging), "export * from '@ceoka/geo-scanner';\n");
+const lib = new URL('lib/', staging);
+for (const file of await readdir(lib, { recursive: true })) {
+  if (!/\.(js|d\.ts)$/.test(file)) continue;
+  const path = file.replaceAll('\\', '/');
+  const up = '../'.repeat(path.split('/').length - 1);
+  const code = await readFile(new URL(path, lib), 'utf8');
+  const linked = code.replace(/(['"])@ceoka\/(geo-[a-z]+)\1/g, (match, quote, module) => {
+    if (!modules.includes(`@ceoka/${module}`)) throw new Error(`${path} imports unknown module ${match}`);
+    return `${quote}${up}${module}/index.js${quote}`;
+  });
+  if (linked.includes("from '@ceoka/")) throw new Error(`${path} still imports an internal package`);
+  if (linked !== code) await writeFile(new URL(path, lib), linked);
+}
+
+await writeFile(new URL('cli.js', staging), "#!/usr/bin/env node\nimport './lib/geo-cli/bin.js';\n");
+await writeFile(new URL('index.js', staging), "export * from './lib/geo-scanner/index.js';\n");
+await writeFile(new URL('index.d.ts', staging), "export * from './lib/geo-scanner/index.js';\n");
 await cp(new URL('packages/core/schema/report.schema.json', root), new URL('report.schema.json', staging));
 for (const file of ['README.md', 'LICENSE', 'CHANGELOG.md', 'SECURITY.md']) {
   await cp(new URL(file, root), new URL(file, staging));
@@ -54,9 +63,8 @@ const manifest = {
   main: 'index.js',
   types: 'index.d.ts',
   exports: { '.': { types: './index.d.ts', default: './index.js' }, './report.schema.json': './report.schema.json' },
-  files: ['cli.js', 'index.js', 'index.d.ts', 'report.schema.json', 'CHANGELOG.md', 'SECURITY.md'],
-  dependencies: { ...dependencies, ...Object.fromEntries(bundled.map((name) => [name, main.version])) },
-  bundleDependencies: bundled,
+  files: ['lib', 'cli.js', 'index.js', 'index.d.ts', 'report.schema.json', 'CHANGELOG.md', 'SECURITY.md'],
+  dependencies,
 };
 await writeFile(new URL('package.json', staging), `${JSON.stringify(manifest, null, 2)}\n`);
 

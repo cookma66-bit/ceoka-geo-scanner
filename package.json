@@ -1,6 +1,6 @@
 {
   "name": "ceoka-geo-scanner-monorepo",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "ceoka GEO Scanner – See your website through AI eyes.",
   "license": "MIT",
@@ -30,6 +30,7 @@
     "docs:check": "npm run build && node scripts/generate-docs.mjs --check",
     "audit:release": "node scripts/release-audit.mjs",
     "pack:release": "npm run build && node scripts/pack-release.mjs",
+    "verify:release": "node scripts/verify-release.mjs",
     "check": "npm run build && npm run lint && tsc -p tsconfig.tests.json && vitest run && node scripts/generate-docs.mjs --check && npm run audit:release"
   },
   "devDependencies": {

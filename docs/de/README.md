@@ -17,10 +17,10 @@ Der GEO Readiness Score bewertet technische und inhaltliche Voraussetzungen. Er 
 
 Du brauchst Node.js ab Version 22.12, am besten eine aktuelle LTS-Version.
 
-Lade `ceoka-geo-scanner-0.1.1.tgz` aus den [Releases](https://github.com/cookma66-bit/ceoka-geo-scanner/releases) herunter und installiere die Datei:
+Lade `ceoka-geo-scanner-0.1.2.tgz` aus den [Releases](https://github.com/cookma66-bit/ceoka-geo-scanner/releases) herunter und installiere die Datei:
 
 ```sh
-npm install --global ./ceoka-geo-scanner-0.1.1.tgz
+npm install --global ./ceoka-geo-scanner-0.1.2.tgz
 ```
 
 Oder baue das Projekt selbst:

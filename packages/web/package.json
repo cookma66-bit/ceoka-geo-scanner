@@ -1,6 +1,6 @@
 {
   "name": "@ceoka/geo-web",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Local web interface",
   "license": "MIT",
   "type": "module",
@@ -24,6 +24,6 @@
     "dist"
   ],
   "dependencies": {
-    "@ceoka/geo-scanner": "0.1.1"
+    "@ceoka/geo-scanner": "0.1.2"
   }
 }

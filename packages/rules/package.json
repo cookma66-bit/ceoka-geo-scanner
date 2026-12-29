@@ -1,6 +1,6 @@
 {
   "name": "@ceoka/geo-rules",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Deterministic GEO audit rules (English and German)",
   "license": "MIT",
   "type": "module",
@@ -24,7 +24,7 @@
     "dist"
   ],
   "dependencies": {
-    "@ceoka/geo-core": "0.1.1",
-    "@ceoka/geo-crawler": "0.1.1"
+    "@ceoka/geo-core": "0.1.2",
+    "@ceoka/geo-crawler": "0.1.2"
   }
 }

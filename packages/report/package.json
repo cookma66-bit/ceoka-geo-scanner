@@ -1,6 +1,6 @@
 {
   "name": "@ceoka/geo-report",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "JSON, HTML, Markdown and terminal reports",
   "license": "MIT",
   "type": "module",
@@ -24,6 +24,6 @@
     "dist"
   ],
   "dependencies": {
-    "@ceoka/geo-core": "0.1.1"
+    "@ceoka/geo-core": "0.1.2"
   }
 }

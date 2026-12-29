@@ -2,6 +2,12 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.1.2] - 2026-12-29
+
+### Fixed
+
+- The release package works again after `npm install --global`. Before, npm left its dependencies empty and `ceoka-geo` stopped with `ERR_MODULE_NOT_FOUND`
+
 ## [0.1.1] - 2026-12-27
 
 ### Fixed
